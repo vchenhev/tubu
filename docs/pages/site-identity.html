@@ -1,0 +1,30 @@
+<article id="site-identity" data-title="xzgx" data-category="现场专用功能" data-scope="site" data-summary="xzgx MES 刷卡登录、独立配置及通信日志检查，仅适用于对应配置。" data-order="134" data-updated="2026-11-30">
+  <!-- Modify:xzgx 登录与独立配置说明，仅在现场专用分类显示。 $saving-ai-agent-tokens -->
+  <h2 id="xzgx" data-keywords="MES 刷卡 登录 产线 设备编码 JSON">xzgx</h2>
+  <p>仅现场名称为 xzgx 时启用此刷卡流程，本地账号密码登录继续使用原有入口。刷卡以完整数字卡号作为账号，保留前导零；卡号末六位经一次 MD5 转换后作为 MES 密码。MES 认证不要求预先建立本地人员账号。</p>
+  <h3>登录配置</h3>
+  <ol>
+    <li>首次启动且缺少 Config\CustomConfig\XzgxMes.json 时，自动打开登录配置窗口。关闭窗口不保存，MES 刷卡暂不可用，下次启动仍会提示。</li>
+    <li>在“用户管理 → 高级设置 → MES 登录配置”填写三项参数。此按钮只在 xzgx 显示，保存使用用户管理的保存权限及确认规则。</li>
+    <li>保存后下一次刷卡立即使用新参数。配置文件存在时启动不自动弹窗；损坏或参数无效时保留文件并拒绝刷卡，可从上述入口核对后重新保存。</li>
+  </ol>
+  <table><thead><tr><th>参数</th><th>含义及填写要求</th></tr></thead><tbody>
+    <tr><td>登录接口地址</td><td>完整 HTTP 或 HTTPS 地址，预填现场人员接口。可粘贴带 tenantID 的地址，实际查询参数统一采用下方产线编号。</td></tr>
+    <tr><td>产线编号</td><td>正整数，默认 3000010，同时作为 URL 查询串及请求正文中的 tenantID。</td></tr>
+    <tr><td>设备编码</td><td>MES 分配的 deviceCode，必须填写；与该产线和设备授权一致。</td></tr>
+  </tbody></table>
+  <p>下图设备编码仅供阅读参考，使用时须填写 MES 实际分配的编码。</p>
+  <figure>
+    <img data-image="assets/screenshots/mes/mes-xzgx.js" alt="xzgx MES 登录配置中的接口地址、产线编号和设备编码"/>
+    <figcaption>xzgx MES 登录配置，保存后下一次刷卡生效。</figcaption>
+  </figure>
+  <h3>权限与异常检查</h3>
+  <p>权限仅按 MES 返回的 authCode 匹配，忽略大小写、首尾空白及重复项。包含 all 时使用预设全权限角色；否则优先按 Search 与 Operate 组合匹配设备，其次 Update 匹配工艺、Search 匹配品质、Operate 匹配生产。空权限、未知编码、身份不一致或本地缺少对应角色均拒绝本次登录。角色实际可操作模块以本地同名角色配置为准。</p>
+  <p>MES 返回 HTTP 成功、业务 code 为 200、status 为 true 且身份权限有效后才建立会话。MES 不可用、超时或拒绝时不转为本地刷卡，原有有效会话保持原状态；有权限的本地账号仍可从账号密码入口登录。保存确认选择当前账号时，同卡复验会重新请求 MES；指定账号确认仍使用已配置的本地账号密码。</p>
+  <p>MES 网线提供网络连接，仍需正确配置接口、产线编号及设备编码。故障时先检查这三项，再检查网线、网卡地址及到服务器端口的连接，最后由 MES 核对人员权限及业务响应；认证等待上限为 10 秒。用户操作日志中的“xzgx MES 登录配置保存成功”表示配置已落盘，不表示现场接口认证成功。</p>
+  <!-- Modify:xzgx 完整认证报文与请求编号的日志查看方法。 $saving-ai-agent-tokens -->
+  <h3>登录通信日志</h3>
+  <p>通过软件“查看日志文件”打开日志根目录，进入当天的 Debug 目录。日志位于与 App 同级的 <code>Logs\yyyyMMdd\Debug\yyyyMMdd_Debug.txt</code>，达到单文件大小上限后继续写入同目录的滚动文件。检索关键词 <code>xzgx MES登录</code>，再按同一个“请求编号”关联发送、接收及异常记录；该编号仅用于本地日志，不发送给 MES。</p>
+  <p>发送记录包含 POST、实际 URL、Content-Type 及完整 JSON，请求 password 字段保留实际 MD5 值，不脱敏、不截断。接收记录包含 HTTP 状态码、耗时和完整响应正文，先于 HTTP 状态和业务解析处理记录，因此业务拒绝、未知权限、非 JSON 及 HTTP 非成功响应均可查原文。正文读取失败时记录失败原因和已知状态，不生成替代正文。</p>
+  <p>网络故障、超时、主动取消及解析异常记录失败阶段、异常类型与原因；未收到响应时明确标注“未收到响应，无响应正文”。排查时先按请求编号找到发送记录，再检查接收或异常记录，不将不同次刷卡的报文混用。日志写入失败不改变认证结果，MES 失败仍拒绝本次登录。</p>
+</article>
