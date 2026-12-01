@@ -1,4 +1,4 @@
-<article id="system" data-title="系统设置与文件清理" data-category="数据与系统维护" data-summary="配置启动、显示、基础参数、文件保存、现场参数表与低磁盘空间保护。" data-updated="2026-11-19" data-order="112">
+<article id="system" data-title="系统设置与文件清理" data-category="数据与系统维护" data-summary="配置启动、显示、基础参数、文件保存、现场参数表与低磁盘空间保护。" data-updated="2026-11-30" data-order="112">
   <h2 id="tabs">按页签查找设置</h2>
   <table>
     <thead>
@@ -93,6 +93,7 @@
     <li>核对每项是否启用，确认目录只包含允许按保留规则清理的数据。</li>
     <li>选择监控磁盘，点击“保存配置”。</li>
   </ol>
+  <p>软件日志默认保留 60 天，作用于日志目录下的各类日志；可修改保留天数并保存。Config 备份默认保留 7 天，测量数据库和全部图像默认保留 30 天，自定义目录单独设置。日志策略更新或写入失败时会提示“本轮已跳过日志清理”，先检查配置目录写入权限和错误日志。</p>
   <p>本机存在且就绪的 C、D、E 固定磁盘为必选，可增加其他磁盘。固定保护规则为剩余空间低于 10 GB 时预警，低于 5 GB 时自动停止运行。性能监控开关不关闭磁盘保护。</p>
   <figure>
     <img data-image="assets/screenshots/system/system-cleanup.js" alt="自动清理设置。确认目录与保留天数后保存。"/>
