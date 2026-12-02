@@ -1,4 +1,4 @@
-<article id="camera-drivers" data-title="相机类型与连接参数" data-category="相机与采集" data-summary="按网口、采集卡与本地仿真分类，核对每种相机驱动的设备选择字段和配置文件。" data-order="21" data-updated="2026-11-23" data-keywords="海康 DALSA ITEK DVP 大华 INS CIS CameraLink CXP 本地相机">
+<article id="camera-drivers" data-title="相机类型与连接参数" data-category="相机与采集" data-summary="按网口、采集卡与本地仿真分类，核对每种相机驱动的设备选择字段和配置文件。" data-order="21" data-updated="2026-12-02" data-keywords="海康 DALSA ITEK DVP 大华 INS CIS CameraLink CXP 本地相机">
   <h2 id="selection">先选择驱动和连接方式</h2>
   <p>软件提供以下驱动接入方式；下拉列表展示支持的类型，连接时仍须提供对应插件和厂商运行环境，不能据此认为某品牌全部型号都可直接使用。先在厂商工具中确认设备可用、名称与枚举顺序，再选择匹配驱动。连接方式相同也不能互换不同厂商的驱动。</p>
   <table><thead><tr><th>分类</th><th>驱动</th></tr></thead><tbody>
@@ -8,6 +8,10 @@
     <tr><td>本地仿真</td><td>LocalCamera</td></tr>
   </tbody></table>
   <p>以下配置图均为中文浅色主题的演示状态。驱动名称保留软件中的真实英文标识；设备名称和路径需替换为实际值。索引从 0 开始，重新插拔、增减设备后须重新核对；显示顺序不等于设备索引。配置保存后按提示重启，详情见<a href="#cameras/setup">新增或修改相机</a>。</p>
+  <!-- Modify:说明DALSA 8.73发布依赖及版本校验失败的处理。$saving-ai-agent-tokens -->
+  <h2 id="dalsa-runtime">DALSA SDK 与运行环境</h2>
+  <p>DALSA GigE 与 CameraLink 共用经典版 Sapera SDK 8.73.0.2253；软件和相机插件保持 .NET Framework 4.8 x64。现场须安装配套的 Sapera 8.73 原生运行库及采集卡或相机驱动，软件包内的托管 DLL 不能替代驱动安装。不要将 Core 版 DLL 改名替换经典版，也不要混用旧版本文件。</p>
+  <p>构建和打包会核对 SDK 版本及部署文件；使用 -NoBuild 跳过构建仍会校验。提示 SDK 缺失、版本不符或部署文件不一致时，应由维护人员核对仓库 Libs/Camera/Dalsa 中的经典版 SDK，并重新构建相机模块或完整软件后打包。不要仅替换现场某个 DLL。</p>
   <h2 id="network">网口及按名称选择的相机</h2>
   <h3>海康 GigE HIKGige</h3>
   <p>填写“相机 IP”，按 IPv4 地址精确匹配枚举设备。相机显示名称用于软件识别，不代替 IP。设备名称、板卡索引和配置文件不用于此驱动连接。先核对网卡网段、供电及相机 IP。</p>
