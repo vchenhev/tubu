@@ -1,18 +1,75 @@
-<article id="communication" data-title="PLC 连接、点位与结果输出" data-category="PLC 与设备通信" data-summary="核对连接、点位、输出条件和接口返回，区分各类通信。" data-updated="2026-11-12" data-order="70">
+<article id="communication" data-title="PLC 连接、点位与结果输出" data-category="PLC 与设备通信" data-summary="核对连接、点位、输出条件和接口返回，区分各类通信。" data-updated="2026-12-03" data-order="70">
   <h2 id="plc">PLC 与系统控制器</h2>
   <p>软件提供主设备 PLC 和系统控制器两类控制连接，分别检查对应的启用状态、型号、地址和数据类型。软件的尺寸结果、报警、纠偏、清米等输出各有条件，不能只凭“PLC 已连接”认定全部点位都在写入。</p>
-  <p>“系统设置 → 系统控制器 → 控制器连接”的启用状态保存后需重启生效。未启用时跳过该控制器连接、心跳、周期读取以及对应清米、编码器和采集门控，相关读写测试不可用；独立主 PLC 的原有业务不受此开关代替。</p>
+  <p>系统控制器页面保留一个“启用”框。停止检测后勾选，才可选择设备并打开设置；PLC 使用“PLC设置”，ZMC、CMR1000 使用“控制器设置”。连接验证成功后点击“应用并保存”，立即保存并切换正式连接，无需重启。取消勾选后点击页面“保存”才停用并保存；只取消勾选不会断开当前连接。停用后跳过该控制器的正式连接、心跳、周期读取以及对应清米、编码器和采集门控；独立主 PLC 的原有业务不受此开关代替。</p>
   <p class="note">“调用结束”“写入已调度”“写入成功”和“设备实际动作完成”不是同一结果。排查时应逐层核对软件返回、PLC 点位和设备动作。</p>
   <figure>
     <img data-image="assets/screenshots/communication/communication-controller.js" alt="系统控制器连接与点位设置局部。连接参数与主设备 PLC 分别维护。"/>
     <figcaption>系统控制器连接与点位设置局部。连接参数与主设备 PLC 分别维护。</figcaption>
   </figure>
   <h2 id="main-plc-connection">主设备 PLC 连接与测试</h2>
-  <p>进入“数据交互 → 主设备PLC”。顶部一行设置启用、协议、IP 和端口；Modbus RTU 改为填写 COM 串口和波特率。下方依次为“尺寸输出”“瑕疵输出”“通用点位”，共用此主设备连接。</p>
-  <p>停止检测后点击“连接”，先保存当前通信参数，再重连主设备 PLC；保存失败保留原连接。该按钮不保存尺寸或瑕疵表格，也不重连系统控制器。表格和通用点位仍通过页面底部“保存”维护。连接和点位测试进行期间不能启动检测。</p>
-  <p>“辅助参数”按协议显示：西门子 Rack／Slot 默认 0；FINS 的 SA1 为本机节点、DA1 为 PLC 节点、DA2 为单元号，节点留空沿用原自动或协议默认值，UDP 的 SA1 默认 192；Modbus 站号默认 1，TCP 字节序默认 CDAB、RTU 默认 ABCD，默认地址从 0 开始；串口默认 8 数据位、无校验、1 停止位。应与设备侧设置一致。</p>
-  <p>填写“测试点位”，选择 bool、int32 或 float 后点击“测试读取”；测试发送还需填写“写入值”。bool 接受 0、1、true、false。所有测试均按原始值直接读写，int32 为 32 位整数，不采用尺寸输出的乘 100 规则。发送会改变真实 PLC 点位，请确认目标地址和数值后操作。失败显示本次应答原因，不将默认 0 或 false 显示为成功。</p>
-  <p>测试使用当前正式主设备连接；修改通信参数后需重新点击“连接”。UDP 的目标可达仅表示网络检查通过，需通过点位读取确认 FINS 应答。正常退出和 Windows 正常关机时先停止 PLC 后台任务再释放连接；突然断电或强制结束进程无法保证发送断开报文，PLC 侧可能需要等待连接超时。</p>
+  <p>进入“数据交互 → 主设备PLC”，勾选顶部“启用”，在设备下拉框选择品牌，或点击“PLC设置”打开参数窗口。主设备与系统控制器使用同一 PLC 目录；设备、型号、协议及技术参数名称在八种界面语言中均为英文。页面只保留一个设置入口，原始读写在设置窗口内测试。</p>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-main.js" alt="主设备 PLC 入口：唯一启用框、英文设备选择、PLC设置及底部保存入口。"/>
+    <figcaption>主设备 PLC 连接入口。名称、数值和状态仅供阅读参考，不表示真实设备连接。</figcaption>
+  </figure>
+  <ol>
+    <li>停止检测，勾选页面“启用”后选择设备，在“PLC设置”中核对 Model / Protocol、IP 或 Serial port、Port 或 Baud rate，以及适用的扩展参数。弹窗不再重复设置启用。取消窗口恢复原设备选择和已应用连接。</li>
+    <li>窗口分为“连接配置”和“点位测试”两个区域。点击“连接”验证当前参数，成功后才可点击“应用并保存”；修改连接参数后需要重新连接。UDP、串口还需在点位测试区域填写可读取的地址及类型，取得有效读取应答后才算验证成功。</li>
+    <li>点击“应用并保存”保存当前角色的连接和启用状态，并立即用于正式连接；主设备与系统控制器 PLC 均无需重启。未保存的业务点位不随连接应用。应用失败时按窗口提示检查，不能将连接验证成功当作已经应用。</li>
+  </ol>
+  <p>“连接”使用独立候选连接验证，不执行初始化写入或业务心跳；应用成功才交给正式设备使用。未应用时关闭窗口会释放候选连接。PLC 串口被当前正式设备占用且连接参数完全相同时，借用该正式连接读取验证；其他设备占用端口或 PLC 串口参数不同时提示占用，不抢占或断开正式设备。检测运行中禁止连接、应用和点位测试，连接验证可取消，超时或取消的晚到结果不能应用。保存时若提示配置已更新，关闭参数弹窗并重新进入对应页面，重新核对编辑，离开前注意当前未保存的草稿。若提示文件被外部修改或删除，需重新启动软件后核对。</p>
+  <p>应用成功后，正式连接会按配置执行灯控、心跳等业务操作。底栏主 PLC 或系统控制器变红时，将鼠标停在对应状态上查看“当前原因”：连接失败显示通信错误，实际点位读写失败显示地址、读写方向和原始错误。先核对提示中的 IP、端口、串口或点位；例如 Siemens 点位不能直接使用灯控序号 0、1、2，应填写设备实际支持的地址。未执行的点位不会被列为失败，连接恢复后旧错误不再显示。</p>
+  <table>
+    <thead><tr><th>设备／协议</th><th>常用参数与默认值</th></tr></thead>
+    <tbody>
+      <tr><td>Siemens PLC</td><td>Model 选择 S7 系列；Rack、Slot 默认 0。IP 和 Slot 分别填写。</td></tr>
+      <tr><td>Omron PLC</td><td>Protocol 选择 FINS TCP、FINS UDP 或 EtherNet/IP Connected CIP。FINS 的 SA1 为本机节点、DA1 为 PLC 节点、DA2 为单元号；节点留空采用自动或协议默认规则，UDP 的 SA1 默认 192，DA2 默认 0。</td></tr>
+      <tr><td>Melsec Plc</td><td>三菱 PLC。Protocol 选择 MC (Binary)（TCP）或 MC Udp(Binary)（UDP）；确认 PLC 已开放所选协议和端口。</td></tr>
+      <tr><td>Modbus</td><td>Station 默认 1；TCP DataFormat 默认 CDAB，RTU 默认 ABCD；AddressStartWithZero 默认启用。</td></tr>
+      <tr><td>Modbus RTU、Inovance PLC</td><td>Serial port 填写 COM 序号；DataBits 默认 8，Parity 为 None，StopBits 为 One。汇川按 H3U／H5U 选择型号，并核对 Station。</td></tr>
+    </tbody>
+  </table>
+  <p>新连接的端口采用组件当前默认值，串口波特率默认 9600；已有连接优先使用保存值。必须按 PLC 实际端口和串口设置核对，不能仅凭默认值判断现场参数。</p>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-plc-siemens.js" alt="Siemens PLC 参数窗口，分别填写 IP、Rack 和 Slot。"/>
+    <figcaption>Siemens PLC 参数窗口。</figcaption>
+  </figure>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-plc-omron.js" alt="Omron PLC 的 FINS UDP 参数与只读测试入口。"/>
+    <figcaption>Omron PLC 的 FINS UDP 参数；协议在同一窗口选择。</figcaption>
+  </figure>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-plc-mitsubishi.js" alt="Melsec Plc 的 MC Udp(Binary) 参数。"/>
+    <figcaption>Melsec Plc 的 MC Udp(Binary) 参数。</figcaption>
+  </figure>
+  <p>主设备和系统控制器共用 PLC设置窗口内的点位测试区域，读写测试不另开配置窗口。当前参数与正式连接一致时可测试正式连接；修改参数后先点击“连接”，再测试候选连接。选择 int、bool、float 或 string，填写地址和写入值后点击“测试读取”或“测试发送”，结果通过弹窗显示。写入会改变目标 PLC 点位，请核对地址和数值。bool 接受 0、1、true、false；int 为原始 32 位整数，float 为原始浮点数，不应用业务倍率。只有选择 string 才显示 String Length；字符串读写使用 HSL 默认规则并保留输入空格，长度单位依协议而异，例如 Siemens 为字节、FINS 为字，其他客户端按其 HSL 规则，需结合 PLC 存储区核对。测试参数与正式点位配置分开，不保存地址、类型、长度或写入值。通信参数修改后通过“连接 → 应用并保存”更换正式连接；失败弹窗保留本次应答原因，不将默认 0 或 false 显示为成功。</p>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-plc-test.js" alt="PLC设置窗口内的点位测试区域：临时填写地址、类型、字符串读取长度和写入值。"/>
+    <figcaption>PLC设置内的点位测试区域，连接应用与原始读写分开。</figcaption>
+  </figure>
+  <p>主设备配置保存在当前站点 Config 下的 MainPlcConfig.json，系统控制器保存在 SystemControllerConfig.json。主设备页面底部“保存点位设置”保存当前尺寸输出、瑕疵输出或通用点位页签；若已取消顶部“启用”，同时保存停用状态并释放正式连接。正式启用和连接修改通过 PLC设置中的“应用并保存”完成。尺寸与瑕疵地址仍执行跨模块重复检查。保存成功在右上角提醒；保存失败才弹窗，多文件保存失败时列出已成功文件与失败原因，请分别核对。主程序底部显示当前生效设备的实时通信状态，PLC 临时连接验证不替换正式连接；悬停可查看连接配置和异常详情。</p>
+  <p>正常退出和 Windows 正常关机时先停止 PLC 后台任务再释放连接；突然断电或强制结束进程无法保证发送断开报文，PLC 侧可能需要等待连接超时。</p>
+  <h2 id="motion-controller">ZMC 与 CMR1000 连接</h2>
+  <p>在“系统设置 → 系统控制器”勾选“启用”，选择 ZMC 或 CMR1000 后打开“控制器设置”。ZMC 的 Connection 可选 Auto search、Serial 或 Ethernet；Serial 填 COM number，Ethernet 填 IP，Auto search 无需填写指定端口。CMR1000 分别填写 Serial port（如 COM1）和 Baud rate，波特率默认 115200，以设备实际设置为准。</p>
+  <ol>
+    <li>停止检测后点击“连接”。ZMC 需要收到有效的状态表读取应答，CMR1000 需要收到新返回的完整状态应答；仅打开串口不算验证通过。测试不下发清米、灯控、采集门控等业务命令，也不保存参数。</li>
+    <li>连接成功后点击“应用并保存”。软件再次连接并验证当前参数，成功后保存并立即切换正式控制器；修改输入后需要重新点击“连接”。已保存的点位、单位和业务行为参数保留，页面上其他未保存的草稿不随连接应用。</li>
+    <li>目标与当前控制器使用同一串口时，测试会短暂释放正式连接，测试结束恢复旧连接；Auto search 按可能占用串口处理。应用失败或取消也会尝试恢复旧参数，失败参数不保存。主设备 PLC 占用串口时提示占用，不自动断开主设备。</li>
+  </ol>
+  <p>若恢复旧连接失败，状态明确显示断连，窗口保留恢复失败原因。新参数验证成功但旧设备无法恢复时，仍可点击“应用并保存”切换到已验证的新参数。取消或超时后，底层 SDK 可能仍在返回过程中；软件保持维护保护，完成资源释放及旧连接恢复后才允许再次检测或测试。ZMC、CMR1000 不提供 PLC 原始点位读写区域。</p>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-zmc-serial.js" alt="ZMC 串口连接设置：Connection、COM number，以及连接、应用并保存和取消按钮。"/>
+    <figcaption>ZMC 串口设置，连接验证后应用并立即生效。</figcaption>
+  </figure>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-zmc-ethernet.js" alt="ZMC 网口连接设置，只显示 Connection 和 IP。"/>
+    <figcaption>ZMC 网口设置，仅显示当前连接方式使用的字段。</figcaption>
+  </figure>
+  <figure>
+    <img data-image="assets/screenshots/communication/communication-cmr.js" alt="CMR1000 串口和波特率设置，连接后可应用并保存。"/>
+    <figcaption>CMR1000 连接设置。</figcaption>
+  </figure>
   <h2 id="points">主设备 PLC 点位</h2>
   <p>在“数据交互 → 主设备PLC → 通用点位”，按生产信息读取、实时数据与控制输入、心跳与通信、软件与检测状态、闭环及专用业务信号分类设置；每项旁边说明读写方向、触发时机和格式。尺寸和瑕疵事件报警在“报警设置”中独立配置。</p>
   <p>测量值与分类瑕疵分别在“尺寸输出”和“瑕疵输出”页签维护独立配置。控制器断连状态量继续同步“故障 1、正常 0”，与详细报警的断连事件地址独立，不使用报警保持时间。数据更新完成和点检超时停机等业务点位继续保留。</p>
@@ -25,7 +82,7 @@
   <p>进入“数据交互 → 主设备PLC → 尺寸输出”，配置本机检测或工位交互接收的实时测量值。尺寸、错位按数据集和名称匹配。</p>
   <ol>
     <li>点击“新增尺寸”，选择适用的数据集，再点击名称单元格，从预设尺寸和错位名称下拉框中选择；可用键盘按名称前缀定位。</li>
-    <li>填写测量值 PLC 地址，勾选“启用”后点击页面底部“保存”。名称忽略大小写及首尾空白；缺少匹配数据时跳过，不写默认 0。</li>
+    <li>填写测量值 PLC 地址，勾选“启用”后点击页面底部“保存点位设置”。名称忽略大小写及首尾空白；缺少匹配数据时跳过，不写默认 0。</li>
     <li>PLC 连接正常时，后台周期读取最新值。通信忙碌时合并刷新请求，不补发历史尺寸批次。</li>
   </ol>
   <p>地址支持“地址|float”或“地址|int”；不写类型时按 float 发送测量值。int 将测量值乘以 100 后四舍五入，接收端需按比例还原。此页不输出标准值、上下限、补偿值、状态、均值或方差。</p>
@@ -45,8 +102,8 @@
   <p>尺寸输出与瑕疵输出在各自页签维护，分别保存为 AllSizeInteractionConfig.json 和 DefectInteractionConfig.json。保存前检查名称、数据集、地址类型及重复地址；停用项也不能与其他项目占用同一地址。读取或保存异常时查看页内提示与当天 Error 日志，修正后重试。</p>
   <h2 id="testing">控制器读写与通信排查</h2>
   <p>喷码使用独立的 TCP 连接和喷码配置页，设备参数在喷码配置页维护。类型仅支持依玛士 NG16 结果式与多米诺 ASCII 坐标协议；两种机型参数分别维护；区域表自动列出全部相机及区域，可逐行启停。配置与应答排查见<a href="#inkjet/inkjet">独立喷码配置</a>。喷码 IO 使用系统控制器，TCP 测试通过后仍需确认控制器连接及输出点位。</p>
-  <p>在“系统设置 → 系统控制器”检查型号、IP 或串口，再检查各点位的读写方向。读写测试使用“地址|类型”，类型为 int、bool 或 float，并填写与类型一致的值。</p>
-  <p>手动写入会影响真实设备点位，测试前应确认设备状态和目标地址。系统控制器未启用时，参数下发和读写测试不可用。</p>
+  <p>在“系统设置 → 系统控制器”检查设备类型和各点位的读写方向。PLC 在“PLC设置”的点位测试区域单独填写地址，并选择 int、bool、float 或 string；ZMC、CMR1000 在“控制器设置”中验证连接和状态应答，采集门控、读米数等业务设置在页面保存。</p>
+  <p>手动写入会影响真实设备点位，测试前应确认设备状态和目标地址。系统控制器未启用时不执行正式设备的参数下发；PLC设置中的候选连接可在停止检测后验证和测试。</p>
   <p>MES 上传失败时，分别核对功能启用、网络连接、接口请求与返回。膜卷号获取、数据上传、登录或日志上报是不同业务，单个接口成功不能代表其他接口也成功。</p>
   <h2 id="troubleshooting" data-keywords="PLC没动作 PLC不写入 上传失败 数据交互">连接正常但没有输出</h2>
   <table>
