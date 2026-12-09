@@ -1,4 +1,4 @@
-<article id="mes" data-title="MES 连接与上传" data-summary="设置通用 MES 接口、上传频率和独立测试，区分连接成功、发送完成与业务接受。" data-updated="2026-11-25" data-category="MES 与文件传输" data-order="80">
+<article id="mes" data-title="MES 连接与上传" data-summary="设置通用 MES 接口、上传频率和独立测试，区分连接成功、发送完成与业务接受。" data-updated="2026-12-02" data-category="MES 与文件传输" data-order="80">
   <h2 id="mes">MES 通信</h2>
   <p>通用 MES 使用一份主配置，支持 TCP、HTTP、MQTT，分别配置尺寸过程上传和瑕疵过程上传。尺寸包含现有尺寸与错位数据。料号切换使用同一份通用 MES 配置。</p>
   <ol>
@@ -30,6 +30,7 @@
       </tr>
     </tbody>
   </table>
+  <p>通用 TCP 在空闲和停止检测时仍检查连接状态；识别到对端关闭或套接字错误后，释放旧连接并更新为断开状态，按原定时重连流程恢复。每次发送前也会检查旧连接，已确认断开时先重连再发送本笔。检查不发送心跳，不解析业务应答；发送失败的报文不会自动补发。断网但尚未收到关闭通知时，仍可能在实际发送失败后才识别故障。</p>
   <figure>
     <img data-image="assets/screenshots/mes/mes-settings.js" alt="通用 MES 接口连接模板与测试区域"/>
     <figcaption>通用 MES 配置。先设置接口与报文，再检查配置和测试。</figcaption>
@@ -68,5 +69,6 @@
   </ul>
   <h2 id="logs">日志与异常检查</h2>
   <p>先查看当前接口的目标、耗时、HTTP 状态及业务返回，再查同一接口与膜卷号的日志。测试请求、生产发送和业务接受分别判断；不能用网络连通或历史成功记录代替本次上传结果。</p>
+  <p>TCP 可按“MES TCP连接建立”和“MES TCP连接中断”关联时间、本地地址与端口、目标及断链原因。FIN/EOF、CLOSE_WAIT 表示已观察到对端关闭；需结合 MES 服务端日志和抓包继续确认关闭来源。“MES TCP状态查询失败”表示系统连接表查询失败，不据此判定连接中断。</p>
   <p>资料收集方法见<a href="#diagnostics/logs">日志与诊断</a>。</p>
 </article>
