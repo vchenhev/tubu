@@ -1,6 +1,8 @@
-<article id="camera-drivers" data-title="相机类型与连接参数" data-category="相机与采集" data-summary="按网口、采集卡与本地仿真分类，核对每种相机驱动的设备选择字段和配置文件。" data-order="21" data-updated="2026-12-07" data-keywords="海康 DALSA ITEK DVP 大华 INS CIS CameraLink CXP 本地相机">
+<article id="camera-drivers" data-title="相机类型与连接参数" data-category="相机与采集" data-summary="按网口、采集卡与本地仿真分类，核对各采集驱动的发现方式、设备选择字段和配置文件。" data-order="21" data-updated="2026-12-09" data-keywords="海康 DALSA ITEK DVP 大华 INS CIS CameraLink CXP 本地相机 自动发现 板卡索引 设备索引">
   <h2 id="selection">先选择驱动和连接方式</h2>
   <p>软件提供以下驱动接入方式；下拉列表展示支持的类型，连接时仍须提供对应插件和厂商运行环境，不能据此认为某品牌全部型号都可直接使用。先在厂商工具中确认设备可用、名称与枚举顺序，再选择匹配驱动。连接方式相同也不能互换不同厂商的驱动。</p>
+  <p>窗口中的“采集驱动”决定所使用的 SDK 和接入方式，不能只按相机品牌选择。选择类型后使用“发现设备”，仅枚举当前类型可用的对象，再选择结果并填入；具体步骤见<a href="#cameras/discover-devices">按采集驱动发现设备</a>。板卡链路可能同时包含采集卡和相机控制，网口直连则按相机设备选择；发现结果不代表已经连接或能够正常取图。</p>
+  <p>相机序列号与采集卡序列号分别保存，均仅供核对和记录，不改变连接方式。HIK GigE、大华 GigE、ITEK GigE/CXP/GigEVisionBoard 和 DVP 使用相机枚举信息中的序列号；海康 V2 枚举到 GigE 或 USB 相机时也可填入。大华 CameraLink 的接口序列号填入采集卡字段。其余 CL 采集端点标识尚不能确认为相机实际序列号时留空；ITEK CameraLink、DALSA 和 INS/CIS 当前发现流程也不自动填入未经确认的序列号。不能把板卡名称、服务器名称、接口 ID 或用户自定义名称当成相机序列号。</p>
   <table><thead><tr><th>分类</th><th>驱动</th></tr></thead><tbody>
     <tr><td>网口与按名称连接</td><td>HIKGige、DalsaGige、GigeITEKCamera、DVPGigeCamera、DaHuaGige</td></tr>
     <tr><td>CameraLink 与采集卡</td><td>DalsaCamlink、ITEKCamlink、HIKCamlinkCamera、HIKCamlinkCameraV2、DaHuaCamlink</td></tr>
@@ -63,7 +65,7 @@
     <figcaption>海康 CameraLink 配置演示。核对当前驱动、连接字段与图像配置，示例值不对应真实设备。</figcaption>
   </figure>
   <h3>海康 CameraLink V2 HIKCamlinkCameraV2</h3>
-  <p>填写“设备索引”，按当前 MVS 枚举列表选择设备；“板卡编号”虽可编辑，不用于此版本的设备选择。配置文件为可选的 MVS 相机特征配置；不填写则沿用设备参数，加载失败时保留设备当前参数并记录原因。</p>
+  <p>填写“设备索引”，按当前完整 MVS 枚举列表选择设备，不是某张板卡下单独编号的通道；索引从 0 开始。“未用编号”填 0，不用于此版本的设备选择。配置文件为可选的 MVS 相机特征配置；不填写则沿用设备参数，加载失败时保留设备当前参数并记录原因。</p>
   <figure>
     <img data-image="assets/screenshots/cameras/camera-driver-hikcamlinkcamerav2.js" alt="海康 CameraLink V2相机驱动的配置字段与文件选项"/>
     <figcaption>海康 CameraLink V2 配置演示。核对当前驱动、连接字段与图像配置，示例值不对应真实设备。</figcaption>
