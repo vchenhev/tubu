@@ -1,6 +1,6 @@
-<article id="site-output" data-title="wxsx / gx / guoxuan" data-category="现场专用功能" data-scope="site" data-summary="wxsx / gx / guoxuan 的专用流程与检查要点，仅适用于对应配置。" data-order="135" data-updated="2026-11-27">
+<article id="site-output" data-title="wxsx / gx / guoxuan" data-category="现场专用功能" data-scope="site" data-summary="wxsx / gx / guoxuan 的专用流程与检查要点，仅适用于对应配置。" data-order="135" data-updated="2026-12-17">
   <h2 id="wxsx">wxsx</h2>
-  <p>使用专用刻码信号。双面检测配置 AB 面相差笔数后，正数表示 A 面先到，负数表示 B 面先到；等待另一面到齐后合并发送刻码信息。多同步组等待完整批次，核对相差方向与配对超时。</p>
+  <p>使用专用刻码信号。双面检测配置“跨相机错位匹配笔数”后，正数表示 A 面先到，负数表示 B 面先到；等待另一面到齐后合并发送刻码信息。多同步组等待完整批次，核对相差方向与配对超时。</p>
   <p>在主设备 PLC 通用点位中核对刻码内容与专用 NG 通知地址。内容写入成功后向通知地址写整数 0；内容失败时不发通知。修改料号、换卷、停止或调整相差笔数后重新确认配对状态，按通信日志区分内容与通知写入。</p>
   <h2 id="gx">gx / guoxuan</h2>
   <p>缩写包含 gx 或 guoxuan 的配置，CSV 日期使用 yyyy-MM-dd HH:mm:ss:fff，时间使用 HH:mm:ss:fff，保留毫秒。</p>
