@@ -1,8 +1,8 @@
-<article id="compensation" data-title="人工补偿与动态补偿" data-category="补偿与纠偏" data-summary="核对人工值与显示值，计算保存补偿，配置动态补偿映射。" data-updated="2026-12-17" data-order="60">
+<article id="compensation" data-title="人工补偿与动态补偿" data-category="补偿与纠偏" data-summary="核对人工值与显示值，计算保存补偿，配置动态补偿映射。" data-updated="2026-12-21" data-order="60">
   <h2 id="compensation">参数补偿</h2>
-  <p>“高级选项”页签用于调整 A、B 面补偿项顺序、标准片缩放补偿以及温湿度传感器串口，对本机各料号生效。启用标准片缩放补偿后，累计到设定笔数即更新缩放值。温湿度传感器可独立启用。使用该页签的“保存”提交本机设置。</p>
+  <p>“高级选项”页签用于调整 A、B 面补偿项顺序、标准片缩放补偿、温湿度传感器串口和切换料号后的启动补偿检查，对本机各料号生效。启用标准片缩放补偿后，累计到设定笔数即更新缩放值。温湿度传感器可独立启用。使用该页签的“保存”提交本机设置。</p>
   <figure>
-    <img data-image="assets/screenshots/compensation/compensation-machine-settings.js" alt="参数补偿的高级选项页签，包含面别补偿顺序、标准片缩放补偿及温湿度传感器串口设置。"/>
+    <img data-image="assets/screenshots/compensation/compensation-machine-settings.js" alt="参数补偿的高级选项页签，包含面别补偿顺序、标准片缩放补偿、温湿度传感器和切换料号补偿防呆设置。"/>
     <figcaption>高级选项集中本机补偿和传感器参数。图中名称、数值和状态仅供阅读参考。</figcaption>
   </figure>
   <ol>
@@ -33,6 +33,11 @@
     <img data-image="assets/screenshots/compensation/compensation-settings.js" alt="参数补偿工作区。核对当前数据集与表格，再进行导入或保存。"/>
     <figcaption>参数补偿工作区的已确认状态。CSV输入已清空并锁定；保存前可核对表格，录错时通过“重新录入”恢复当前数据集。</figcaption>
   </figure>
+  <!-- Modify:补偿防呆的触发条件、放行步骤和重启行为。 -->
+  <h2 id="brand-switch-check">切换料号后的补偿启动检查</h2>
+  <p>进入“参数补偿 → 高级选项”，勾选“切换料号后未完成补偿禁止启动检测”并保存。该开关默认关闭。启用后，每次成功切换料号都会要求重新补偿；未完成时，手动启动检测和开机自动运行均会被拦截，软件界面可正常打开。</p>
+  <p>出现启动检查提示时，进入当前料号的参数补偿，在任一有数据的数据集完成计算、确认和保存。即使差异为零，只要完整执行上述步骤并保存成功即可放行。未确认就直接保存、确认后修改数据未重新确认、保存失败以及仅进行动态补偿均不能解除待补偿状态。当前料号无补偿数据集时无需完成此检查。</p>
+  <p>待补偿状态随料号保存，关闭和重新打开软件后继续生效。完成补偿保存后，同一料号再次停止或重启时可继续按原有启动检查运行；再次切换料号时需重新补偿。</p>
   <h2 id="values">理解各列数值</h2>
   <ul>
     <li>软件测量值是原始测量值。</li>
