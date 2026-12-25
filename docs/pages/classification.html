@@ -1,4 +1,4 @@
-<article id="classification" data-title="特征分类、筛选与二次分类" data-category="瑕疵检测" data-summary="区分候选筛选、特征分类、二次分类和底涂过滤。" data-keywords="传统分类 规则分类 特征分类 过滤原因" data-updated="2026-12-17" data-order="53">
+<article id="classification" data-title="特征分类、筛选与二次分类" data-category="瑕疵检测" data-summary="区分候选筛选、特征分类、二次分类和底涂过滤。" data-keywords="传统分类 规则分类 特征分类 过滤原因" data-updated="2026-12-24" data-order="53">
   <h2 id="sequence">先分清正在调整哪一层</h2>
   <p>候选提取负责找到可能的瑕疵；AI 或规则给出类别；结果筛选决定候选是否保留；二次分类对保留结果改名。某项过滤已经剔除的候选，不会因为新增二次分类规则重新出现。</p>
   <p>“特征分类”和“二次分类”的条件含义不同。特征分类中同一规则内启用条件共同限制命中；二次分类按列表顺序首次命中即停止。需要排查最终名称时，分别检查原类别、筛选结果和改名规则。</p>
@@ -38,6 +38,7 @@
   </figure>
   <h2 id="undercoat">底涂过滤</h2>
   <p>“过滤底涂 → 识别区域”可选择当前相机的命名区域，留空使用全图。判定只统计选区与图像交集中的像素；判为底涂后清空该相机当前结果、跳过后续检测并参与同步。修改后需保存料号。</p>
+  <p>使用正常涂膜和空箔或底涂原图分别试检。悬停检测摘要查看“底涂”阶段，可核对识别区域与实际行列范围、区域是否重构或使用历史回退、阈值灰度范围、填充后的实际面积比例、配置比例阈值和判定结论。面积比例不是原始灰度像素占比。没有有效选区交集或后端未提供比例时，不把“未取得”当作零。在线可按相机和帧号在 Debug 日志中查找 <code>SUBSTRATE_CHECK</code>；持续同一状态不会逐帧写日志。</p>
   <figure>
     <img data-image="assets/screenshots/inspection/inspection-undercoat.js" alt="底涂过滤页签。先选择区域，再调整灰度范围与形态参数。"/>
     <figcaption>底涂过滤页签。先选择区域，再调整灰度范围与形态参数。</figcaption>
