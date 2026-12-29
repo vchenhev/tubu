@@ -1,4 +1,4 @@
-<article id="diagnostics" data-title="日志、诊断包与问题排查" data-category="数据与系统维护" data-summary="查询参数变更、收集诊断资料，按采集、检测、通信和保存阶段排查。" data-updated="2026-12-24" data-order="119">
+<article id="diagnostics" data-title="日志、诊断包与问题排查" data-category="数据与系统维护" data-summary="查询参数变更、收集诊断资料，按采集、检测、通信和保存阶段排查。" data-updated="2026-12-28" data-order="119">
   <h2 id="common">常见现象从哪里查</h2>
   <table>
     <thead>
@@ -72,6 +72,11 @@
   <figure>
     <img data-image="assets/screenshots/diagnostics/logs-query.js" alt="日志查询窗口。按故障时间、类别与操作对象缩小范围。"/>
     <figcaption>日志查询窗口。按故障时间、类别与操作对象缩小范围。</figcaption>
+  </figure>
+  <p>运行时自动气泡用于提示最近技术异常，正文按完整来源和原因汇总次数，底栏计数仍按原始技术日志累计。已在其他界面提醒的同次事件不会重复自动弹出，完整原因、级别和堆栈仍保留在日志中。气泡关闭、计数清零和设备恢复是不同操作；使用方式参见<a href="#interface/notifications">通知与运行异常</a>。</p>
+  <figure>
+    <img data-image="assets/screenshots/diagnostics/diagnostic-runtime-errors.js" alt="运行异常气泡的完整内容，显示不同对象及重复次数。"/>
+    <figcaption>运行异常气泡内容。示例中的对象、时间、次数与原因仅供阅读参考。</figcaption>
   </figure>
   <h2 id="audit">查看参数变更记录</h2>
   <p>通过顶部“日志”菜单进入参数审计，按时间和相关条件查找变更。先核对变更对象、保存时间和修改内容，再和故障发生时间比较。</p>
